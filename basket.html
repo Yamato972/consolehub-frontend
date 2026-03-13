@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* === УНИКАЛЬНЫЕ СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА === */
+        .ch-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 29, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+        }
+
+        .ch-modal-content {
+            background: #0d1426;
+            border-radius: 16px;
+            padding: 32px;
+            width: 90%;
+            max-width: 520px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+            border: 1px solid #2a354d;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2001;
+        }
+
+        .ch-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            color: #a0aec0;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .ch-modal-close:hover {
+            color: #00f3ff;
+        }
+
+        .ch-modal-title {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .ch-form-group {
+            margin-bottom: 20px;
+        }
+
+        .ch-form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0aec0;
+            font-family: var(--font-ui);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ch-form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #2a354d;
+            background: #0a1225;
+            color: #e6ecef;
+            font-family: var(--font-ui);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .ch-form-input:focus {
+            border-color: #00c8ff;
+            box-shadow: 0 0 0 2px rgba(0, 200, 255, 0.3);
+        }
+
+        .ch-btn-confirm {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00c8ff, #007bff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-ui);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 24px;
+        }
+
+        .ch-btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 200, 255, 0.4);
+            background: linear-gradient(135deg, #00f3ff, #00a0e6);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            .ch-modal-content {
+                padding: 24px 20px;
+                border-radius: 12px;
+            }
+
+            .ch-modal-title {
+                font-size: 20px;
+            }
+
+            .ch-form-label {
+                font-size: 13px;
+            }
+
+            .ch-form-input {
+                font-size: 15px;
+                padding: 10px 12px;
+            }
+
+            .ch-btn-confirm {
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .ch-modal-content {
+                width: 100%;
+                padding: 20px 16px;
+            }
+
+            .ch-form-group {
+                margin-bottom: 16px;
+            }
+        }
+
+        /* === УНИКАЛЬНЫЙ СТИЛЬ ДЛЯ КОРЗИНЫ === */
+        main#main-basket {
+            min-height: 100vh;
+            min-width: 100vw;
+            background: #0a0f1d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+            font-family: var(--font-ui);
+        }
+
+        .basket-container {
+            max-width: 800px;
+            width: 95%;
+            margin: 0 auto;
+            padding-top: 200px;
+            flex: 1;
+        }
+
+        .basket-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            font-family: var(--font-heading);
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+        }
+
+        .basket-message {
+            text-align: center;
+            padding: 80px 20px;
+            font-size: 18px;
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        .basket-message a {
+            color: #00f3ff;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .basket-message a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .basket-message a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .basket-items {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .basket-item {
+            display: flex;
+            gap: 24px;
+            padding: 24px;
+            border-radius: 16px;
+            background: #0d1426;
+            border: 1px solid #2a354d;
+            box-shadow: 0 0 16px rgba(0, 243, 255, 0.1);
+        }
+
+        .basket-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+            border: 1px solid #2a354d;
+        }
+
+        .basket-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .basket-item-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e6ecef;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+        }
+
+        .basket-item-price {
+            color: #00f3ff;
+            font-weight: 700;
+            font-size: 18px;
+            text-shadow: 0 0 6px rgba(0, 243, 255, 0.4);
+        }
+
+        .basket-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .btn-qty {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #0a1225;
+            border: 1px solid #2a354d;
+            color: #00f3ff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-qty:hover {
+            background: #0c1a35;
+            transform: scale(1.1);
+        }
+
+        .qty-value {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+            color: #e6ecef;
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff4444;
+        }
+
+        .basket-total {
+            margin-top: 40px;
+            text-align: right;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* === УНИКАЛЬНЫЕ КНОПКИ КОРЗИНЫ (БЕЗ КОНФЛИКТОВ) === */
+        .btn-checkout,
+        .btn-continue-shopping {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #00c8ff, #007bff);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 200, 255, 0.3);
+            font-family: var(--font-ui);
+        }
+
+        .btn-checkout:hover,
+        .btn-continue-shopping:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 255, 0.5);
+            background: linear-gradient(135deg, #00f3ff, #00a0e6);
+        }
+
+        .btn-continue-shopping {
+            text-decoration: none !important;
+        }
+
+        /* Адаптивность корзины */
+        @media (max-width: 768px) {
+            .basket-container {
+                padding-top: 140px;
+            }
+
+            .basket-title {
+                font-size: 26px;
+            }
+
+            .basket-item {
+                padding: 18px;
+                flex-direction: column;
+            }
+
+            .basket-item img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .basket-total {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about-us.html">О нас</a></li>
+                <li><a href="profile.html" class="mobile-a">Профиль</a></li>
+                <li><a href="basket.html" class="mobile-a active-page">Корзина</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <path
+                        d="M8,12h1v1h6v-1h1v-1h1V5h-1V4h-1V3H9v1H8v1H7v6h1V12z M9,7h1V6h1V5h2v1h1v1h1v2h-1v1h-1v1h-2v-1h-1V9H9V7z" />
+                    <polygon
+                        points="19,16 19,15 18,15 18,14 6,14 6,15 5,15 5,16 4,16 4,21 6,21 6,18 7,18 7,17 8,17 8,16 16,16 16,17 17,17 17,18 18,18 18,21 20,21 20,16" />
+                </svg>
+            </a>
+            <a href="basket.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24" class="active-page">
+                    <rect x="8" y="19" width="3" height="3" />
+                    <rect x="17" y="19" width="3" height="3" />
+                    <path
+                        d="M7,6V4H6V2H2v2h2v2h1v3h1v3h1v3h1v2h12v-2h1v-3h1V6H7z M20,10h-1v3h-1v2h-8v-1v-1H9v-3H8V8h12V10z" />
+                </svg>
+            </a>
+        </div>
+        <div class="burger-icon">
+            <span class="hamburger"></span>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main id="main-basket">
+        <div class="basket-container">
+            <h1 class="basket-title">Ваша корзина</h1>
+            <div id="basketContent">
+                <!-- Сюда будет подставляться контент -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </div>
+        <!-- Логотип -->
+        <div class="footer-column">
+            <!-- Навигация -->
+            <div class="footer-links footer-col">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about-us.html">О нас</a>
+                <a href="basket.html">Корзина</a>
+                <a href="profile.html">Профиль</a>
+            </div>
+            <!-- Соцсети -->
+            <div class="footer-social footer-col">
+                <a href="#" aria-label="Telegram">TG</a>
+                <a href="#" aria-label="VK">VK</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+        <!-- Контакты -->
+        <div class="footer-contact footer-col">
+            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a href="mailto:support@consolehub.ru">support@consolehub.ru</a>
+        </div>
+        <!-- Копирайт -->
+        <div class="footer-copyright">
+            © 2025 CONSOLEHUB. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="checkoutModal" class="ch-modal-overlay">
+        <div class="ch-modal-content">
+            <span class="ch-modal-close">&times;</span>
+            <h2 class="ch-modal-title">Оформление заказа</h2>
+            <form id="ch-checkoutForm">
+                <div class="ch-form-group">
+                    <label class="ch-form-label">ФИО получателя *</label>
+                    <input type="text" id="ch-fullName" class="ch-form-input" required>
+                </div>
+                <div class="ch-form-group">
+                    <label class="ch-form-label">Адрес доставки *</label>
+                    <input type="text" id="ch-address" class="ch-form-input"
+                        placeholder="г. Уфа, ул. Ленина, д. 25, кв. 12" required>
+                </div>
+                <div class="ch-form-group">
+                    <label class="ch-form-label">Телефон *</label>
+                    <input type="tel" id="ch-phone" class="ch-form-input" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                <div class="ch-form-group">
+                    <label class="ch-form-label">Email</label>
+                    <input type="email" id="ch-email" class="ch-form-input">
+                </div>
+                <div class="ch-form-group">
+                    <label class="ch-form-label">Номер карты (для демо)</label>
+                    <input type="text" id="ch-cardNumber" class="ch-form-input" placeholder="1234 5678 9012 3456">
+                </div>
+                <button type="submit" class="ch-btn-confirm">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Функция показа уведомлений
+        function showNotification(message, type = 'info') {
+            // Создаём элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#3b82f6'};
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+  `;
+
+            document.body.appendChild(notification);
+
+            // Удаляем через 3 секунды
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Добавляем CSS анимации
+        const style = document.createElement('style');
+        style.textContent = `
+  @keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(400px); opacity: 0; }
+  }
+`;
+        document.head.appendChild(style);
+        // ============================================
+        // КОНФИГУРАЦИЯ API
+        // ============================================
+        const API_URL = window.API_URL || 'http://localhost:3001/api';
+
+        // ✅ Флаг блокировки оформления заказа
+        let isPlacingOrder = false;
+
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getCurrentUser() {
+            const userStr = localStorage.getItem('user');
+            return userStr ? JSON.parse(userStr) : null;
+        }
+
+        function formatPrice(amount) {
+            return amount.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // ============================================
+        // API ЗАПРОСЫ
+        // ============================================
+        async function apiGet(endpoint) {
+            const options = {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            };
+            const token = getToken();
+            if (token) options.headers['Authorization'] = `Bearer ${token}`;
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        async function apiPost(endpoint, body = {}) {
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            };
+            const token = getToken();
+            if (token) options.headers['Authorization'] = `Bearer ${token}`;
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        async function apiPut(endpoint, body = {}) {
+            const options = {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            };
+            const token = getToken();
+            if (token) options.headers['Authorization'] = `Bearer ${token}`;
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        async function apiDelete(endpoint) {
+            const options = { method: 'DELETE', headers: {} };
+            const token = getToken();
+            if (token) options.headers['Authorization'] = `Bearer ${token}`;
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        // ============================================
+        // ФУНКЦИИ КОРЗИНЫ
+        // ============================================
+        async function loadCartItems() {
+            try {
+                const data = await apiGet('/cart');
+                return data.items || [];
+            } catch (error) {
+                console.error('❌ Load cart error:', error);
+                return [];
+            }
+        }
+
+        async function updateCartItemQuantity(productId, quantity) {
+            try {
+                await apiPut(`/cart/${productId}`, { quantity });
+                return true;
+            } catch (error) {
+                console.error('❌ Update cart error:', error);
+                return false;
+            }
+        }
+
+        async function removeFromCart(productId) {
+            try {
+                await apiDelete(`/cart/${productId}`);
+                return true;
+            } catch (error) {
+                console.error('❌ Remove error:', error);
+                return false;
+            }
+        }
+
+        async function clearCart() {
+            try {
+                await apiDelete('/cart');
+                return true;
+            } catch (error) {
+                console.error('❌ Clear cart error:', error);
+                return false;
+            }
+        }
+
+        async function createOrder(orderData) {
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData),
+                    // Увеличиваем таймаут
+                    signal: AbortSignal.timeout(30000) // 30 секунд
+                });
+
+                if (!response.ok) {
+                    // Проверяем, не создан ли заказ несмотря на ошибку
+                    const errorData = await response.json().catch(() => ({}));
+
+                    // Проверяем историю заказов на всякий случай
+                    const lastOrder = await checkLastOrder();
+                    if (lastOrder && lastOrder.justCreated) {
+                        showNotification('Заказ создан! Перенаправляем...', 'success');
+                        setTimeout(() => window.location.href = '/profile.html#orders', 2000);
+                        return;
+                    }
+
+                    throw new Error(errorData.message || 'Ошибка при оформлении заказа');
+                }
+
+                const result = await response.json();
+                showNotification('Заказ успешно оформлен!', 'success');
+                setTimeout(() => window.location.href = '/profile.html#orders', 2000);
+
+            } catch (error) {
+                console.error('Create order error:', error);
+
+                if (error.name === 'AbortError') {
+                    showNotification('Превышено время ожидания. Проверьте историю заказов.', 'warning');
+                } else {
+                    showNotification(error.message, 'error');
+                }
+            }
+        }
+
+        // Проверка последнего заказа
+        async function checkLastOrder() {
+            try {
+                const response = await fetch(`${API_URL}/orders/latest`);
+                if (response.ok) {
+                    const order = await response.json();
+                    // Если заказ создан менее 1 минуты назад
+                    if (order.created_at && Date.now() - new Date(order.created_at) < 60000) {
+                        return order;
+                    }
+                }
+            } catch (e) {
+                console.error('Failed to check last order:', e);
+            }
+            return null;
+        }
+
+        // ============================================
+        // ОТРИСОВКА КОРЗИНЫ
+        // ============================================
+        async function renderBasket() {
+            const currentUser = getCurrentUser();
+            const basketContent = document.getElementById('basketContent');
+
+            if (!currentUser) {
+                basketContent.innerHTML = `
+                <div class="basket-message">
+                    <p>Войдите в аккаунт, чтобы использовать корзину.</p>
+                    <a href="profile.html">Перейти к авторизации</a>
+                </div>`;
+                return;
+            }
+
+            basketContent.innerHTML = '<div class="loading">Загрузка корзины...</div>';
+
+            try {
+                const cartItems = await loadCartItems();
+
+                if (!cartItems || cartItems.length === 0) {
+                    basketContent.innerHTML = `
+                    <div class="basket-message">
+                        <p>Ваша корзина пуста.</p>
+                        <a href="catalog.html">Перейти в каталог</a>
+                    </div>`;
+                    return;
+                }
+
+                let total = 0;
+                let itemsHtml = '';
+
+                cartItems.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    itemsHtml += `
+                    <div class="basket-item" data-product-id="${item.id_product}">
+                        <img src="${item.img_url || 'img/default.webp'}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100x100/0a0f1d/00f3ff?text=No+Image'">
+                        <div class="basket-item-info">
+                            <h3 class="basket-item-name">${item.name}</h3>
+                            <div class="basket-item-price">${formatPrice(item.price)}</div>
+                            <div class="basket-item-controls">
+                                <button class="btn-qty minus" data-action="minus">−</button>
+                                <span class="qty-value">${item.quantity}</span>
+                                <button class="btn-qty plus" data-action="plus">+</button>
+                                <button class="btn-remove" data-action="remove">🗑️ Удалить</button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+
+                basketContent.innerHTML = `
+                <div class="basket-items">${itemsHtml}</div>
+                <div class="basket-total">Итого: ${formatPrice(total)}</div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <button id="checkoutBtn" class="btn-checkout">Перейти к оплате</button>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="catalog.html" class="btn-continue-shopping">Продолжить покупки</a>
+                </div>`;
+
+                window.cartTotal = total;
+                window.cartItems = cartItems;
+                setupCartEventListeners();
+            } catch (error) {
+                console.error('❌ Render basket error:', error);
+                basketContent.innerHTML = '<p class="basket-message">Ошибка загрузки корзины.</p>';
+            }
+        }
+
+        // ============================================
+        // ✅ ОБРАБОТЧИКИ СОБЫТИЙ (С БЛОКИРОВКОЙ КНОПКИ)
+        // ============================================
+        function setupCartEventListeners() {
+            // Кнопки +/-
+            document.querySelectorAll('.btn-qty').forEach(btn => {
+                btn.addEventListener('click', async function () {
+                    const action = this.dataset.action;
+                    const itemEl = this.closest('.basket-item');
+                    const productId = Number(itemEl.dataset.productId);
+                    const qtySpan = itemEl.querySelector('.qty-value');
+                    let quantity = parseInt(qtySpan.textContent);
+
+                    if (action === 'plus') quantity += 1;
+                    else if (action === 'minus') {
+                        quantity -= 1;
+                        if (quantity <= 0) {
+                            await removeFromCart(productId);
+                            renderBasket();
+                            return;
+                        }
+                    }
+                    const success = await updateCartItemQuantity(productId, quantity);
+                    if (success) renderBasket();
+                });
+            });
+
+            // Удалить товар
+            document.querySelectorAll('.btn-remove').forEach(btn => {
+                btn.addEventListener('click', async function () {
+                    if (!confirm('Удалить товар из корзины?')) return;
+                    const itemEl = this.closest('.basket-item');
+                    const productId = Number(itemEl.dataset.productId);
+                    const success = await removeFromCart(productId);
+                    if (success) renderBasket();
+                });
+            });
+
+            // Кнопка "Оплатить" — открывает модалку
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.onclick = function () {
+                    if (!window.cartItems || window.cartItems.length === 0) {
+                        alert('Ваша корзина пуста!');
+                        return;
+                    }
+                    document.getElementById('checkoutModal').style.display = 'block';
+                };
+            }
+
+            // Закрытие модалки
+            const modalClose = document.querySelector('.ch-modal-close');
+            if (modalClose) {
+                modalClose.onclick = () => {
+                    document.getElementById('checkoutModal').style.display = 'none';
+                };
+            }
+            window.onclick = function (e) {
+                if (e.target.id === 'checkoutModal') {
+                    document.getElementById('checkoutModal').style.display = 'none';
+                }
+            };
+
+            // ✅ ОБРАБОТКА ФОРМЫ ЗАКАЗА (С БЛОКИРОВКОЙ)
+            const chCheckoutForm = document.getElementById('ch-checkoutForm');
+            if (chCheckoutForm) {
+                chCheckoutForm.onsubmit = async function (e) {
+                    e.preventDefault();
+
+                    // ✅ Проверяем флаг блокировки
+                    if (isPlacingOrder) {
+                        console.log('⏳ Order already being placed, ignoring...');
+                        return;
+                    }
+
+                    // ✅ Находим кнопку и блокируем её
+                    const confirmBtn = chCheckoutForm.querySelector('.ch-btn-confirm');
+                    isPlacingOrder = true;
+
+                    if (confirmBtn) {
+                        confirmBtn.dataset.originalText = confirmBtn.textContent;
+                        confirmBtn.textContent = 'Обработка...';
+                        confirmBtn.disabled = true;
+                        confirmBtn.style.opacity = '0.6';
+                        confirmBtn.style.cursor = 'not-allowed';
+                        console.log('🔒 Confirm button blocked');
+                    }
+
+                    const formData = {
+                        fullName: document.getElementById('ch-fullName').value.trim(),
+                        address: document.getElementById('ch-address').value.trim(),
+                        phone: document.getElementById('ch-phone').value.trim(),
+                        email: document.getElementById('ch-email').value.trim(),
+                        total: window.cartTotal
+                    };
+
+                    if (!formData.fullName || !formData.address || !formData.phone) {
+                        alert('Пожалуйста, заполните все обязательные поля (*)');
+                        // ✅ Разблокируем при ошибке валидации
+                        isPlacingOrder = false;
+                        if (confirmBtn) {
+                            confirmBtn.textContent = confirmBtn.dataset.originalText || 'Подтвердить заказ';
+                            confirmBtn.disabled = false;
+                            confirmBtn.style.opacity = '1';
+                            confirmBtn.style.cursor = 'pointer';
+                        }
+                        return;
+                    }
+
+                    try {
+                        console.log('📦 Creating order...');
+                        await createOrder(formData, window.cartItems);
+                        await clearCart();
+
+                        document.getElementById('checkoutModal').style.display = 'none';
+                        alert('✅ Заказ успешно оформлен!');
+                        renderBasket();
+                    } catch (error) {
+                        console.error('❌ Create order error:', error);
+                        alert('Ошибка при оформлении заказа: ' + error.message);
+                    } finally {
+                        // ✅ ВСЕГДА разблокируем кнопку
+                        isPlacingOrder = false;
+                        if (confirmBtn) {
+                            const originalText = confirmBtn.dataset.originalText || 'Подтвердить заказ';
+                            confirmBtn.textContent = originalText;
+                            confirmBtn.disabled = false;
+                            confirmBtn.style.opacity = '1';
+                            confirmBtn.style.cursor = 'pointer';
+                            delete confirmBtn.dataset.originalText;
+                            console.log('🔓 Confirm button unlocked');
+                        }
+                    }
+                };
+            }
+        }
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('🛒 Basket page initialized');
+
+            const burgerIcon = document.querySelector('.burger-icon');
+            const nav = document.querySelector('nav');
+            if (burgerIcon && nav) {
+                burgerIcon.addEventListener('click', function () {
+                    this.classList.toggle('active-burger');
+                    nav.classList.toggle('mobile-menu');
+                });
+            }
+
+            renderBasket();
+        });
+    </script>
+</body>
+
+</html>

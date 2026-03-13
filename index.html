@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONSOLEHUB</title>
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active-page">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="about-us.html">О нас</a></li>
+                <li><a href="profile.html" class="mobile-a">Профиль</a></li>
+                <li><a href="basket.html" class="mobile-a">Корзина</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <path
+                        d="M8,12h1v1h6v-1h1v-1h1V5h-1V4h-1V3H9v1H8v1H7v6h1V12z M9,7h1V6h1V5h2v1h1v1h1v2h-1v1h-1v1h-2v-1h-1V9H9V7z" />
+                    <polygon
+                        points="19,16 19,15 18,15 18,14 6,14 6,15 5,15 5,16 4,16 4,21 6,21 6,18 7,18 7,17 8,17 8,16 16,16 16,17 17,17 17,18 18,18 18,21 20,21 20,16" />
+                </svg>
+            </a>
+            <a href="basket.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <rect x="8" y="19" width="3" height="3" />
+                    <rect x="17" y="19" width="3" height="3" />
+                    <path
+                        d="M7,6V4H6V2H2v2h2v2h1v3h1v3h1v3h1v2h12v-2h1v-3h1V6H7z M20,10h-1v3h-1v2h-8v-1v-1H9v-3H8V8h12V10z" />
+                </svg>
+            </a>
+        </div>
+        <div class="burger-icon">
+            <span class="hamburger"></span>
+        </div>
+    </header>
+    <main>
+        <!-- Баннер -->
+        <section class="hero">
+            <div class="branding">
+                <div class="logo">
+                    <span class="logo-part console">CONSOLE</span>
+                    <span class="logo-part hub">HUB</span>
+                </div>
+                <p>Для тех, кто живет в мире игр</p>
+                <a href="catalog.html" class="hero-btn">В каталог</a>
+            </div>
+            <img src="img/gamepad.webp" class="gamepad">
+        </section>
+        <!-- Главные категории -->
+        <section class="popular-products">
+            <h2 class="section-header">Популярные категории</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="text-img">
+                        <div class="img-card">
+                            <img src="img/console.webp">
+                        </div>
+                        <p>Консоли</p>
+                    </div>
+                    <a href="catalog.html">В каталог</a>
+                </div>
+                <div class="card">
+                    <div class="text-img">
+                        <div class="img-card">
+                            <img src="img/gamepad_xbox.webp">
+                        </div>
+                        <p>Геймпады</p>
+                    </div>
+                    <a href="catalog.html">В каталог</a>
+                </div>
+                <div class="card">
+                    <div class="text-img">
+                        <div class="img-card">
+                            <img src="img/nintendo_switch.webp">
+                        </div>
+                        <p>Приставки</p>
+                    </div>
+                    <a href="catalog.html">В каталог</a>
+                </div>
+                <div class="card">
+                    <div class="text-img">
+                        <div class="img-card">
+                            <img src="img/accessories.webp">
+                        </div>
+                        <p>Аксессуары</p>
+                    </div>
+                    <a href="catalog.html">В каталог</a>
+                </div>
+            </div>
+        </section>
+        <!-- Акции -->
+        <section class="promotions">
+            <h2 class="section-header">Акции и скидки</h2>
+            <div class="promotions-list">
+                <div class="promotions-card-back">
+                    <div class="promotions-card">
+                        <div class="promotions-card-text">
+                            <h3 class="header-promotions-card">Бустер-неделя: -20% на всё!</h3>
+                            <p>Скорее переходи в каталог - скидки до 20% на всю технику и аксессуары. Только до 20
+                                декабря!
+                            </p>
+                            <a class="promotions-btn" href="catalog.html">В каталог</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="promotions-card-back">
+                    <div class="promotions-card">
+                        <div class="promotions-card-text">
+                            <h3 class="header-promotions-card">Игровой дубль</h3>
+                            <p>Купи один геймпад -<br>второй со <strong>скидкой 25%</strong>!<br>Акция действует до 25
+                                декабря.</p>
+                            <a class="promotions-btn" href="catalog.html">В каталог</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="promotions-card-back">
+                    <div class="promotions-card">
+                        <div class="promotions-card-text">
+                            <h3 class="header-promotions-card">Первый заказ</h3>
+                            <p>Используй код <strong>GAMER2025</strong> - получи <strong>минус 15%</strong> на первый
+                                заказ!
+                            </p>
+                            <a class="promotions-btn" href="catalog.html">В каталог</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Календарь -->
+        <section class="gamer-calendar">
+            <h2 class="section-header">Календарь геймера</h2>
+            <div class="gamer-calendar-grid">
+                <!-- 1. The Elder Scrolls VI -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/tes6.webp" alt="The Elder Scrolls VI">
+                        <h3>The Elder Scrolls VI</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">15 апреля 2026</span>
+                    </div>
+                </div>
+                <!-- 2. Grand Theft Auto VI -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/gta6.webp" alt="Grand Theft Auto VI">
+                        <h3>Grand Theft Auto VI</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">30 сентября 2026</span>
+                    </div>
+                </div>
+                <!-- 3. Death Stranding 2: On The Beach -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/deathstranding2.webp" alt="Death Stranding 2: On The Beach">
+                        <h3>Death Stranding 2: On The Beach</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">22 мая 2026</span>
+                    </div>
+                </div>
+                <!-- 4. Fable (2025 Reboot) -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/fable2025.webp" alt="Fable">
+                        <h3>Fable</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">10 октября 2026</span>
+                    </div>
+                </div>
+                <!-- 5. Starfield: Shattered Space -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/starfield-dlc.webp" alt="Starfield: Shattered Space">
+                        <h3>Starfield: Shattered Space</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">17 сентября 2026</span>
+                    </div>
+                </div>
+                <!-- 6. Marvel’s Spider-Man 2: The City That Never Sleeps -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/spiderman2-dlc.webp"
+                            alt="Marvel’s Spider-Man 2: The City That Never Sleeps">
+                        <h3>Spider-Man 2: The City That Never Sleeps</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">20 ноября 2026</span>
+                    </div>
+                </div>
+                <!-- 7. Ghost of Tsushima 2 -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/ghost-tsushima2.webp" alt="Ghost of Tsushima 2">
+                        <h3>Ghost of Tsushima 2</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">Q1 2026</span>
+                    </div>
+                </div>
+                <!-- 8. Horizon: Forbidden West — Complete Edition (на PC) -->
+                <div class="gamer-event-card">
+                    <div class="event-content">
+                        <img src="img/game-icons/horizon-pc.webp" alt="Horizon: Forbidden West — Complete Edition (PC)">
+                        <h3>Horizon: Forbidden West — PC</h3>
+                    </div>
+                    <div class="event-date">
+                        <span class="date-label">Дата выхода</span>
+                        <span class="date-value">25 марта 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Подвал -->
+    <footer>
+        <div class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </div>
+        <!-- Логотип -->
+        <div class="footer-column">
+            <!-- Навигация -->
+            <div class="footer-links footer-col">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about-us.html">О нас</a>
+                <a href="basket.html">Корзина</a>
+                <a href="profile.html">Профиль</a>
+            </div>
+            <!-- Соцсети -->
+            <div class="footer-social footer-col">
+                <a href="#" aria-label="Telegram">TG</a>
+                <a href="#" aria-label="VK">VK</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+        <!-- Контакты -->
+        <div class="footer-contact footer-col">
+            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a href="mailto:support@consolehub.ru">support@consolehub.ru</a>
+        </div>
+        <!-- Копирайт -->
+        <div class="footer-copyright">
+            © 2025 CONSOLEHUB. Все права защищены.
+        </div>
+    </footer>
+</body>
+
+</html>

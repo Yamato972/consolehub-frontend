@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONSOLEHUB</title>
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lato:wght@400;700&family=Montserrat:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html" class="active-page">Каталог</a></li>
+                <li><a href="about-us.html">О нас</a></li>
+                <li><a href="profile.html" class="mobile-a">Профиль</a></li>
+                <li><a href="basket.html" class="mobile-a">Корзина</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <path
+                        d="M8,12h1v1h6v-1h1v-1h1V5h-1V4h-1V3H9v1H8v1H7v6h1V12z M9,7h1V6h1V5h2v1h1v1h1v2h-1v1h-1v1h-2v-1h-1V9H9V7z" />
+                    <polygon
+                        points="19,16 19,15 18,15 18,14 6,14 6,15 5,15 5,16 4,16 4,21 6,21 6,18 7,18 7,17 8,17 8,16 16,16 16,17 17,17 17,18 18,18 18,21 20,21 20,16" />
+                </svg>
+            </a>
+            <a href="basket.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <rect x="8" y="19" width="3" height="3" />
+                    <rect x="17" y="19" width="3" height="3" />
+                    <path
+                        d="M7,6V4H6V2H2v2h2v2h1v3h1v3h1v3h1v2h12v-2h1v-3h1V6H7z M20,10h-1v3h-1v2h-8v-1v-1H9v-3H8V8h12V10z" />
+                </svg>
+            </a>
+        </div>
+        <div class="burger-icon">
+            <span class="hamburger"></span>
+        </div>
+    </header>
+    <main class="page-catalog">
+        <section class="catalog">
+            <div class="catalog-filter">
+                <div class="filter-group">
+                    <p>Цена</p>
+                    <div class="filter-price">
+                        <input type="number" id="minPrice" class="price-input min" placeholder="Мин." min="0">
+                        <span>—</span>
+                        <input type="number" id="maxPrice" class="price-input max" placeholder="Макс." min="0">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <p>Бренд</p>
+                    <div class="filter-brand filter-style">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="PlayStation">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">PlayStation</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="Xbox">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Xbox</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="Nintendo">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Nintendo</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="Logitech">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Logitech</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="Razer">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Razer</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="SteelSeries">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">SteelSeries</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="HyperX">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">HyperX</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="brand" value="Corsair">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Corsair</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <p>Тип товара</p>
+                    <div class="filter-category filter-style">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Консоли">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Консоли</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Геймпады">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Геймпады</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Игры">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Игры</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Аксессуары">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Аксессуары</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Виртуальная реальность">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Виртуальная реальность</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" name="category" value="Мультимедиа">
+                            <span class="filter-checkbox-mark"></span>
+                            <span class="filter-checkbox-label">Мультимедиа</span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Кнопка применения фильтров -->
+                <div class="filter-actions-block">
+                    <button type="button" id="applyFiltersBtn" class="btn-apply-filters">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Применить фильтры
+                    </button>
+                    <button type="button" id="resetFiltersBtn" class="btn-reset-filters">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Сбросить
+                    </button>
+                </div>
+                <!-- Счётчик активных фильтров -->
+                <div class="active-filters-count" id="activeFiltersCount">
+                    <span class="count-badge">0</span>
+                    <span class="count-text">фильтров выбрано</span>
+                </div>
+            </div>
+            <div class="catalog-products">
+
+            </div>
+        </section>
+    </main>
+    <!-- Подвал  -->
+    <footer>
+        <div class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </div>
+        <!-- Логотип -->
+        <div class="footer-column">
+            <!-- Навигация -->
+            <div class="footer-links footer-col">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about-us.html">О нас</a>
+                <a href="basket.html">Корзина</a>
+                <a href="profile.html">Профиль</a>
+            </div>
+            <!-- Соцсети -->
+            <div class="footer-social footer-col">
+                <a href="#" aria-label="Telegram">TG</a>
+                <a href="#" aria-label="VK">VK</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+        <!-- Контакты -->
+        <div class="footer-contact footer-col">
+            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+            <a href="mailto:support@consolehub.ru">support@consolehub.ru</a>
+        </div>
+        <!-- Копирайт -->
+        <div class="footer-copyright">
+            © 2025 CONSOLEHUB. Все права защищены.
+        </div>
+    </footer>
+</body>
+
+</html>

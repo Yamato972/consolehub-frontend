@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Загрузка...</title>
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <!-- Стили модального окна отзывов -->
+    <style>
+        /* === МОДАЛЬНОЕ ОКНО ОТЗЫВОВ — НЕОН-СТИЛЬ (БЕЗ ПЕРЕМЕННЫХ) === */
+        .reviews-modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 15, 29, 0.92);
+            backdrop-filter: blur(8px);
+            overflow: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .reviews-modal-content {
+            background: #0d1426;
+            margin: 4% auto;
+            padding: 32px;
+            border-radius: 18px;
+            max-width: 720px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            border: 1px solid #2a354d;
+            animation: reviewsModalFadeIn 0.5s cubic-bezier(0.17, 0.67, 0.88, 1.01);
+        }
+
+        @keyframes reviewsModalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .reviews-modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #a0aec0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+        }
+
+        .reviews-modal-close:hover {
+            color: #00f3ff;
+            text-shadow: 0 0 12px #00f3ff;
+        }
+
+        .reviews-modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 28px 0;
+            color: #ffffff;
+            text-align: center;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+        .reviews-modal-title::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            box-shadow: 0 0 10px #00f3ff;
+        }
+
+        .reviews-modal-list {
+            margin-top: 24px;
+        }
+
+        .reviews-modal-item {
+            padding: 24px 0;
+            border-bottom: 1px solid #2a354d;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .reviews-modal-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .reviews-modal-avatar {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #0a1225;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #00f3ff;
+            font-size: 20px;
+            border: 2px solid #2a354d;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .reviews-modal-text-content {
+            flex: 1;
+        }
+
+        .reviews-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .reviews-modal-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .reviews-modal-date {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #a0aec0;
+            white-space: nowrap;
+        }
+
+        .reviews-modal-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .reviews-modal-rating span {
+            font-size: 16px;
+            line-height: 1;
+            color: #ffd700;
+            text-shadow: 0 0 4px rgba(255, 215, 0, 0.5);
+        }
+
+        .reviews-modal-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #e6ecef;
+            word-break: break-word;
+            opacity: 0.95;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .reviews-modal-content {
+                margin: 2% auto;
+                padding: 24px 16px;
+                max-width: 95%;
+                border-radius: 14px;
+            }
+
+            .reviews-modal-title {
+                font-size: 22px;
+            }
+
+            .reviews-modal-item {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .reviews-modal-avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 18px;
+            }
+
+            .reviews-modal-author {
+                font-size: 15px;
+            }
+
+            .reviews-modal-date {
+                font-size: 13px;
+            }
+
+            .reviews-modal-rating span {
+                font-size: 14px;
+            }
+
+            .reviews-modal-text {
+                font-size: 14px;
+            }
+        }
+
+        .reviews-modal-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #a0aec0;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .reviews-modal-item:hover {
+            background: rgba(10, 20, 40, 0.4);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* === ВИЗУАЛЬНЫЙ ЭФФЕКТ ПРИ НАВЕДЕНИИ НА ОТЗЫВЫ === */
+        #reviewsTrigger {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        #reviewsTrigger:hover {
+            color: #00f3ff;
+            text-shadow:
+                0 0 8px rgba(0, 243, 255, 0.7),
+                0 0 16px rgba(0, 243, 255, 0.4);
+        }
+
+        #reviewsTrigger:hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            border-radius: 1px;
+            animation: glowPulse 1.2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: 0.6;
+                transform: scaleX(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html" class="active-page">Каталог</a></li>
+                <li><a href="about-us.html">О нас</a></li>
+                <li><a href="profile.html" class="mobile-a">Профиль</a></li>
+                <li><a href="basket.html" class="mobile-a">Корзина</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="profile.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <path
+                        d="M8,12h1v1h6v-1h1v-1h1V5h-1V4h-1V3H9v1H8v1H7v6h1V12z M9,7h1V6h1V5h2v1h1v1h1v2h-1v1h-1v1h-2v-1h-1V9H9V7z" />
+                    <polygon
+                        points="19,16 19,15 18,15 18,14 6,14 6,15 5,15 5,16 4,16 4,21 6,21 6,18 7,18 7,17 8,17 8,16 16,16 16,17 17,17 17,18 18,18 18,21 20,21 20,16" />
+                </svg>
+            </a>
+            <a href="basket.html">
+                <svg fill="#000000" height="50px" width="50px" viewBox="0 0 24 24">
+                    <rect x="8" y="19" width="3" height="3" />
+                    <rect x="17" y="19" width="3" height="3" />
+                    <path
+                        d="M7,6V4H6V2H2v2h2v2h1v3h1v3h1v3h1v2h12v-2h1v-3h1V6H7z M20,10h-1v3h-1v2h-8v-1v-1H9v-3H8V8h12V10z" />
+                </svg>
+            </a>
+        </div>
+        <div class="burger-icon">
+            <span class="hamburger"></span>
+        </div>
+    </header>
+
+    <main class="page-product">
+        <div class="product-detail-container">
+            <div class="product-detail-image">
+                <img id="productImage" src="" alt="Загрузка..." />
+            </div>
+            <div class="product-detail-info">
+                <h1 id="productName">Загрузка...</h1>
+                <div class="product-rating" id="reviewsTrigger">
+                    <span id="productRating">0</span> <span>(<span id="productReviews">0</span> отзывов)</span>
+                </div>
+                <p class="product-price-large" id="productPrice">Загрузка...</p>
+                <p class="product-description" id="productDescription">Загрузка...</p>
+                <h3>Характеристики:</h3>
+                <ul id="productFeatures"></ul>
+                <button id="btnAddToCartDetail" class="btn-add-to-cart">В корзину</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">
+            <span class="logo-part console">CONSOLE</span>
+            <span class="logo-part hub">HUB</span>
+        </a>
+        <div class="footer-column">
+            <div class="footer-links">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="about-us.html">О нас</a>
+                <a href="basket.html">Корзина</a>
+                <a href="profile.html">Профиль</a>
+            </div>
+            <div class="footer-social">
+                <a href="#">TG</a>
+                <a href="#">VK</a>
+                <a href="#">YT</a>
+            </div>
+            <div class="footer-contact">
+                <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                <a href="mailto:support@consolehub.ru">support@consolehub.ru</a>
+            </div>
+            <div class="footer-copyright">
+                © 2025 CONSOLEHUB. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно отзывов -->
+    <div id="reviewsModal" class="reviews-modal-overlay">
+        <div class="reviews-modal-content">
+            <span class="reviews-modal-close">&times;</span>
+            <h2 class="reviews-modal-title">Отзывы о товаре</h2>
+            <div id="reviewsList" class="reviews-modal-list"></div>
+            <!-- Форма добавления отзыва -->
+            <div id="reviewFormContainer"
+                style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #2a354d; display: none;">
+                <h3 style="color: #fff; font-family: 'Montserrat', sans-serif; margin-bottom: 16px;">Оставить отзыв</h3>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; color: #a0aec0; margin-bottom: 8px; font-size: 14px;">Ваша
+                        оценка:</label>
+                    <div id="starRating" style="display: flex; gap: 8px; font-size: 28px; cursor: pointer;">
+                        <span data-rating="1" style="color: #2a354d; transition: all 0.2s;">☆</span>
+                        <span data-rating="2" style="color: #2a354d; transition: all 0.2s;">☆</span>
+                        <span data-rating="3" style="color: #2a354d; transition: all 0.2s;">☆</span>
+                        <span data-rating="4" style="color: #2a354d; transition: all 0.2s;">☆</span>
+                        <span data-rating="5" style="color: #2a354d; transition: all 0.2s;">☆</span>
+                    </div>
+                    <input type="hidden" id="ratingInput" value="0">
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; color: #a0aec0; margin-bottom: 8px; font-size: 14px;">Ваш
+                        отзыв:</label>
+                    <textarea id="commentInput" rows="4" placeholder="Расскажите о вашем опыте использования..."
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #2a354d; background: #0a1225; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px; resize: vertical;"></textarea>
+                </div>
+
+                <button id="submitReviewBtn"
+                    style="width: 100%; padding: 12px; background: linear-gradient(135deg, #00f3ff, #0080ff); color: #000; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+                    Отправить отзыв
+                </button>
+
+                <div id="reviewFormError" style="margin-top: 12px; color: #ff6b6b; font-size: 14px; display: none;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // КОНФИГУРАЦИЯ API
+        // ============================================
+        const API_URL = 'http://localhost:3001/api';
+
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+
+        function getCurrentUser() {
+            const userStr = localStorage.getItem('user');
+            return userStr ? JSON.parse(userStr) : null;
+        }
+
+        function formatPriceForCatalog(amount) {
+            return amount.toLocaleString('ru-RU') + ' Р';
+        }
+
+        // ============================================
+        // API ЗАПРОСЫ
+        // ============================================
+
+        async function apiGet(endpoint) {
+            const options = {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            };
+            const token = getToken();
+            if (token) {
+                options.headers['Authorization'] = `Bearer ${token}`;
+            }
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        async function apiPost(endpoint, body = {}) {
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            };
+            const token = getToken();
+            if (token) {
+                options.headers['Authorization'] = `Bearer ${token}`;
+            }
+            const response = await fetch(`${API_URL}${endpoint}`, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+        }
+
+        // ============================================
+        // ФУНКЦИЯ ДОБАВЛЕНИЯ В КОРЗИНУ (ОБНОВЛЁННАЯ)
+        // ============================================
+
+        async function addToCart(productId) {
+            console.log('🛒 Adding to cart:', productId);
+
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                alert('Пожалуйста, войдите в аккаунт, чтобы добавить товар в корзину.');
+                window.location.href = 'profile.html';
+                return;
+            }
+
+            const token = getToken();
+            if (!token) {
+                alert('Ошибка авторизации. Войдите снова.');
+                window.location.href = 'profile.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/cart`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ productId, quantity: 1 })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Ошибка добавления в корзину');
+                }
+
+                alert('✅ Товар добавлен в корзину!');
+            } catch (error) {
+                console.error('❌ Add to cart error:', error);
+                alert('Ошибка: ' + error.message);
+            }
+        }
+
+        // ============================================
+        // ЗАГРУЗКА И ОТРИСОВКА ТОВАРА
+        // ============================================
+
+        function calculateProductStats(product) {
+            const reviews = product.reviews || [];
+            const count = reviews.length;
+
+            if (count === 0) {
+                return { rating: 0, reviewsCount: 0 };
+            }
+
+            const totalRating = reviews.reduce((sum, r) => sum + (r.rating || 0), 0);
+            const avgRating = parseFloat((totalRating / count).toFixed(1));
+
+            return {
+                rating: avgRating,
+                reviewsCount: count
+            };
+        }
+
+        function renderReviews(reviews) {
+            const reviewsList = document.getElementById('reviewsList');
+            if (!reviewsList) return;
+
+            const currentUser = getCurrentUser();
+
+            reviewsList.innerHTML = '';
+
+            if (!reviews || reviews.length === 0) {
+                reviewsList.innerHTML = '<div class="reviews-modal-empty">Пока нет отзывов. Будьте первым!</div>';
+                return;
+            }
+
+            reviews.forEach(review => {
+                const reviewEl = document.createElement('div');
+                reviewEl.className = 'reviews-modal-item';
+
+                // Проверяем, принадлежит ли отзыв текущему пользователю
+                const isOwner = currentUser && (review.id_user === currentUser.id);
+
+                const authorName = review.first_name || review.userName || 'Аноним';
+                const firstLetter = authorName.charAt(0).toUpperCase();
+                const avatarHtml = `<div class="reviews-modal-avatar">${firstLetter}</div>`;
+
+                let stars = '';
+                for (let i = 1; i <= 5; i++) {
+                    stars += i <= (review.rating || 0) ? '★' : '☆';
+                }
+
+                const date = review.created_at || review.date;
+                const formattedDate = date ? new Date(date).toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                }) : '';
+
+                // Кнопки действий (только для владельца)
+                const actionsHtml = isOwner ? `
+            <div class="reviews-modal-actions" style="display: flex; gap: 8px; margin-top: 12px;">
+                <button class="review-edit-btn" data-review-id="${review.id_reviews}" 
+                    style="padding: 6px 12px; background: #2a354d; color: #00f3ff; border: 1px solid #00f3ff; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.3s;">
+                    ✏️ Редактировать
+                </button>
+                <button class="review-delete-btn" data-review-id="${review.id_reviews}" 
+                    style="padding: 6px 12px; background: #2a354d; color: #ff6b6b; border: 1px solid #ff6b6b; border-radius: 6px; cursor: pointer; font-size: 13px; transition: all 0.3s;">
+                    🗑️ Удалить
+                </button>
+            </div>
+        ` : '';
+
+                reviewEl.innerHTML = `
+            ${avatarHtml}
+            <div class="reviews-modal-text-content" style="flex: 1;">
+                <div class="reviews-modal-header">
+                    <span class="reviews-modal-author">${authorName} ${isOwner ? '<span style="color: #00f3ff; font-size: 12px;">(вы)</span>' : ''}</span>
+                    <span class="reviews-modal-date">${formattedDate}</span>
+                </div>
+                <div class="reviews-modal-rating">
+                    ${stars.split('').map(s => `<span>${s}</span>`).join('')}
+                </div>
+                <div class="reviews-modal-text">${review.comment || review.text || ''}</div>
+                ${actionsHtml}
+            </div>
+        `;
+                reviewsList.appendChild(reviewEl);
+            });
+
+            // Добавляем обработчики для кнопок
+            attachReviewActions();
+        }
+
+        async function loadProduct(productId) {
+            try {
+                document.getElementById('productName').textContent = 'Загрузка...';
+                document.getElementById('productPrice').textContent = '';
+                document.getElementById('productDescription').textContent = '';
+
+                // Загружаем товар и отзывы параллельно
+                const [product, reviews] = await Promise.all([
+                    apiGet(`/products/${productId}`),
+                    apiGet(`/products/${productId}/reviews`)
+                ]);
+
+                // Добавляем отзывы в объект товара
+                product.reviews = reviews;
+
+                return product;
+            } catch (error) {
+                console.error('Load product error:', error);
+                return null;
+            }
+        }
+
+        function displayProductDetails(product) {
+            if (!product) {
+                document.body.innerHTML = '<p style="text-align:center;padding:100px;color:#fff">Товар не найден.</p><div style="text-align:center"><a href="catalog.html" style="color:#00f3ff">Вернуться к каталогу</a></div>';
+                return;
+            }
+
+            const stats = calculateProductStats(product);
+
+            // Обновляем заголовок страницы
+            document.getElementById('pageTitle').textContent = product.name;
+
+            // Изображение
+            const imgEl = document.getElementById('productImage');
+            if (imgEl) {
+                imgEl.src = product.img_url || product.image || 'img/default.webp';
+                imgEl.alt = product.name;
+            }
+
+            // Название
+            const nameEl = document.getElementById('productName');
+            if (nameEl) nameEl.textContent = product.name;
+
+            // Рейтинг и отзывы
+            const ratingEl = document.getElementById('productRating');
+            const reviewsEl = document.getElementById('productReviews');
+            if (ratingEl) ratingEl.textContent = stats.rating > 0 ? stats.rating.toFixed(1) : '0';
+            if (reviewsEl) reviewsEl.textContent = stats.reviewsCount;
+
+            // Цена
+            const priceEl = document.getElementById('productPrice');
+            if (priceEl) priceEl.textContent = formatPriceForCatalog(product.price);
+
+            // Описание
+            const descEl = document.getElementById('productDescription');
+            if (descEl) descEl.textContent = product.description || '';
+
+            // Характеристики
+            const featuresList = document.getElementById('productFeatures');
+            if (featuresList) {
+                featuresList.innerHTML = '';
+                const features = product.features || [];
+                if (Array.isArray(features)) {
+                    features.forEach(feature => {
+                        const li = document.createElement('li');
+                        li.textContent = feature;
+                        featuresList.appendChild(li);
+                    });
+                }
+            }
+
+            // Кнопка "В корзину"
+            const btnAddToCart = document.getElementById('btnAddToCartDetail');
+            if (btnAddToCart) {
+                btnAddToCart.dataset.productId = product.id_product || product.id;
+
+                // Удаляем старые обработчики
+                btnAddToCart.replaceWith(btnAddToCart.cloneNode(true));
+                const newBtn = document.getElementById('btnAddToCartDetail');
+                newBtn.addEventListener('click', () => {
+                    addToCart(product.id_product || product.id);
+                });
+            }
+
+            setupReviewsModal(product);
+        }
+
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            console.log('🚀 Product page initialized');
+
+            // Бургер меню
+            const burgerIcon = document.querySelector('.burger-icon');
+            const nav = document.querySelector('nav');
+            if (burgerIcon && nav) {
+                burgerIcon.addEventListener('click', function () {
+                    this.classList.toggle('active-burger');
+                    nav.classList.toggle('mobile-menu');
+                });
+            }
+
+            const productId = getUrlParameter('id');
+            console.log('📦 Product ID from URL:', productId);
+
+            if (productId) {
+                const product = await loadProduct(productId);
+                console.log('📦 Loaded product:', product);
+                displayProductDetails(product);
+            } else {
+                document.body.innerHTML = '<p style="text-align:center;padding:100px;color:#fff">ID товара не указан в URL.</p><div style="text-align:center"><a href="catalog.html" style="color:#00f3ff">Вернуться к каталогу</a></div>';
+            }
+        });
+
+        // ============================================
+        // ФУНКЦИИ ДЛЯ РАБОТЫ С ОТЗЫВАМИ
+        // ============================================
+
+        let currentProductId = null;
+
+        // Инициализация звёздочного рейтинга
+        function initStarRating() {
+            const stars = document.querySelectorAll('#starRating span');
+            const ratingInput = document.getElementById('ratingInput');
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.dataset.rating);
+                    ratingInput.value = rating;
+                    updateStarDisplay(rating);
+                });
+
+                star.addEventListener('mouseenter', () => {
+                    const rating = parseInt(star.dataset.rating);
+                    updateStarDisplay(rating, true);
+                });
+            });
+
+            document.getElementById('starRating').addEventListener('mouseleave', () => {
+                const rating = parseInt(ratingInput.value) || 0;
+                updateStarDisplay(rating);
+            });
+        }
+
+        function updateStarDisplay(rating, isHover = false) {
+            const stars = document.querySelectorAll('#starRating span');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.style.color = '#ffd700';
+                    star.style.textShadow = '0 0 8px rgba(255, 215, 0, 0.6)';
+                } else {
+                    star.style.color = '#2a354d';
+                    star.style.textShadow = 'none';
+                }
+            });
+        }
+
+        // Показ/скрытие формы отзыва
+        function showReviewForm(show) {
+            const formContainer = document.getElementById('reviewFormContainer');
+            if (formContainer) {
+                formContainer.style.display = show ? 'block' : 'none';
+            }
+        }
+
+        // Отправка отзыва
+        async function submitReview() {
+            const rating = parseInt(document.getElementById('ratingInput').value);
+            const comment = document.getElementById('commentInput').value.trim();
+            const errorDiv = document.getElementById('reviewFormError');
+
+            if (!rating || rating < 1 || rating > 5) {
+                errorDiv.textContent = 'Пожалуйста, выберите оценку';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (comment.length < 10) {
+                errorDiv.textContent = 'Отзыв должен содержать минимум 10 символов';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const submitBtn = document.getElementById('submitReviewBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+
+                await apiPost(`/products/${currentProductId}/reviews`, { rating, comment });
+
+                // Очищаем форму
+                document.getElementById('ratingInput').value = '0';
+                document.getElementById('commentInput').value = '';
+                updateStarDisplay(0);
+                errorDiv.style.display = 'none';
+
+                // Перезагружаем отзывы
+                const reviews = await apiGet(`/products/${currentProductId}/reviews`);
+                renderReviews(reviews);
+
+                // Обновляем статистику на странице
+                const stats = calculateProductStats({ reviews });
+                document.getElementById('productRating').textContent = stats.rating.toFixed(1);
+                document.getElementById('productReviews').textContent = stats.reviewsCount;
+
+                alert('✅ Спасибо за отзыв!');
+            } catch (error) {
+                console.error('Submit review error:', error);
+                errorDiv.textContent = error.message || 'Ошибка отправки отзыва';
+                errorDiv.style.display = 'block';
+            } finally {
+                const submitBtn = document.getElementById('submitReviewBtn');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить отзыв';
+            }
+        }
+
+        // Обработчики кнопок редактирования и удаления
+        function attachReviewActions() {
+            // Кнопки редактирования
+            document.querySelectorAll('.review-edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const reviewId = btn.dataset.reviewId;
+                    editReview(reviewId);
+                });
+            });
+
+            // Кнопки удаления
+            document.querySelectorAll('.review-delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const reviewId = btn.dataset.reviewId;
+                    deleteReview(reviewId);
+                });
+            });
+        }
+
+        // Редактирование отзыва
+        async function editReview(reviewId) {
+            const reviews = await apiGet(`/products/${currentProductId}/reviews`);
+            const review = reviews.find(r => r.id_reviews == reviewId);
+
+            if (!review) {
+                alert('Отзыв не найден');
+                return;
+            }
+
+            // Заполняем форму данными отзыва
+            document.getElementById('ratingInput').value = review.rating;
+            document.getElementById('commentInput').value = review.comment;
+            updateStarDisplay(review.rating);
+
+            // Показываем форму
+            showReviewForm(true);
+
+            // Меняем кнопку на "Сохранить изменения"
+            const submitBtn = document.getElementById('submitReviewBtn');
+            submitBtn.textContent = '💾 Сохранить изменения';
+            submitBtn.onclick = () => updateReview(reviewId);
+
+            // Прокручиваем к форме
+            document.getElementById('reviewFormContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Обновление отзыва
+        async function updateReview(reviewId) {
+            const rating = parseInt(document.getElementById('ratingInput').value);
+            const comment = document.getElementById('commentInput').value.trim();
+            const errorDiv = document.getElementById('reviewFormError');
+
+            if (!rating || rating < 1 || rating > 5) {
+                errorDiv.textContent = 'Пожалуйста, выберите оценку';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (comment.length < 10) {
+                errorDiv.textContent = 'Отзыв должен содержать минимум 10 символов';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const submitBtn = document.getElementById('submitReviewBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Сохранение...';
+
+                await fetch(`${API_URL}/reviews/${reviewId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ rating, comment })
+                });
+
+                // Возвращаем форму в исходное состояние
+                document.getElementById('ratingInput').value = '0';
+                document.getElementById('commentInput').value = '';
+                updateStarDisplay(0);
+                errorDiv.style.display = 'none';
+
+                submitBtn.textContent = 'Отправить отзыв';
+                submitBtn.onclick = submitReview;
+
+                // Перезагружаем отзывы
+                const reviews = await apiGet(`/products/${currentProductId}/reviews`);
+                renderReviews(reviews);
+
+                // Обновляем статистику
+                const stats = calculateProductStats({ reviews });
+                document.getElementById('productRating').textContent = stats.rating > 0 ? stats.rating.toFixed(1) : '0';
+                document.getElementById('productReviews').textContent = stats.reviewsCount;
+
+                alert('✅ Отзыв обновлён!');
+            } catch (error) {
+                console.error('Update review error:', error);
+                errorDiv.textContent = error.message || 'Ошибка обновления отзыва';
+                errorDiv.style.display = 'block';
+            } finally {
+                const submitBtn = document.getElementById('submitReviewBtn');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить отзыв';
+            }
+        }
+
+        // Удаление отзыва
+        async function deleteReview(reviewId) {
+            if (!confirm('❗ Вы уверены, что хотите удалить этот отзыв?')) {
+                return;
+            }
+
+            try {
+                await fetch(`${API_URL}/reviews/${reviewId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${getToken()}`
+                    }
+                });
+
+                // Перезагружаем отзывы
+                const reviews = await apiGet(`/products/${currentProductId}/reviews`);
+                renderReviews(reviews);
+
+                // Обновляем статистику
+                const stats = calculateProductStats({ reviews });
+                document.getElementById('productRating').textContent = stats.rating > 0 ? stats.rating.toFixed(1) : '0';
+                document.getElementById('productReviews').textContent = stats.reviewsCount;
+
+                // Если форма была видима, скрываем её
+                showReviewForm(false);
+
+                alert('🗑️ Отзыв удалён');
+            } catch (error) {
+                console.error('Delete review error:', error);
+                alert('Ошибка удаления: ' + error.message);
+            }
+        }
+        // Обновлённая функция открытия модального окна
+        function setupReviewsModal(product) {
+            currentProductId = product.id_product || product.id;
+
+            const reviewsTrigger = document.getElementById('reviewsTrigger');
+            const reviewsModal = document.getElementById('reviewsModal');
+            const modalClose = document.querySelector('.reviews-modal-close');
+
+            if (reviewsTrigger && reviewsModal) {
+                reviewsTrigger.onclick = async (e) => {
+                    e.preventDefault();
+
+                    // Проверяем, авторизован ли пользователь
+                    const currentUser = getCurrentUser();
+                    const hasReview = product.reviews?.some(r => r.id_user === currentUser?.id);
+
+                    // Показываем форму только если пользователь авторизован и ещё не оставлял отзыв
+                    showReviewForm(currentUser && !hasReview);
+
+                    renderReviews(product.reviews || []);
+                    reviewsModal.style.display = 'block';
+
+                    // Инициализируем звёздочки
+                    initStarRating();
+
+                    // Обработчик отправки
+                    const submitBtn = document.getElementById('submitReviewBtn');
+                    if (submitBtn) {
+                        submitBtn.onclick = submitReview;
+                    }
+                };
+            }
+
+            if (modalClose && reviewsModal) {
+                modalClose.onclick = () => {
+                    reviewsModal.style.display = 'none';
+                    showReviewForm(false);
+                };
+            }
+
+            window.onclick = (e) => {
+                if (e.target === reviewsModal) {
+                    reviewsModal.style.display = 'none';
+                    showReviewForm(false);
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>
